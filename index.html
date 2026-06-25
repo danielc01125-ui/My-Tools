@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文字小工具箱</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft JhengHei", sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    .header p {
+      color: #6b7280;
+      margin: 0;
+    }
+
+    .tools-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .tool-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      padding: 24px;
+    }
+
+    .tool-card h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .tool-card p {
+      color: #6b7280;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #1d4ed8;
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .secondary:hover {
+      background: #d1d5db;
+    }
+
+    .result-box {
+      margin-top: 18px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 100px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    .tool-section-title {
+      margin-top: 40px;
+      margin-bottom: 16px;
+      font-size: 1.3rem;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        margin: 20px auto;
+        padding: 16px;
+      }
+
+      .header h1 {
+        font-size: 1.6rem;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>文字小工具箱</h1>
+      <p>把常用的小工具集中在一個網頁，之後你可以持續新增更多功能。</p>
+    </div>
+
+    <h2 class="tool-section-title">工具 1：英文大小寫轉換</h2>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <h2>Case Converter</h2>
+        <p>貼上英文字後，可快速轉成大寫、小寫、首字母大寫或句首大寫。</p>
+
+        <textarea id="inputText" placeholder="請貼上要轉換的英文文字..."></textarea>
+
+        <div class="button-group">
+          <button class="primary" onclick="convertUpper()">全部大寫</button>
+          <button class="primary" onclick="convertLower()">全部小寫</button>
+          <button class="primary" onclick="convertTitleCase()">每個單字首字母大寫</button>
+          <button class="primary" onclick="convertSentenceCase()">句首字母大寫</button>
+          <button class="secondary" onclick="copyResult()">複製結果</button>
+          <button class="secondary" onclick="clearAllText()">清空</button>
+        </div>
+
+        <div id="resultBox" class="result-box">轉換結果會顯示在這裡</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Made with GitHub Pages
+    </div>
+  </div>
+
+  <script>
+    function getInputText() {
+      return document.getElementById("inputText").value;
+    }
+
+    function setResult(text) {
+      document.getElementById("resultBox").textContent = text || "轉換結果會顯示在這裡";
+    }
+
+    function convertUpper() {
+      const text = getInputText();
+      setResult(text.toUpperCase());
+    }
+
+    function convertLower() {
+      const text = getInputText();
+      setResult(text.toLowerCase());
+    }
+
+    function convertTitleCase() {
+      const text = getInputText().toLowerCase();
+      const result = text.replace(/\b\w/g, function(char) {
+        return char.toUpperCase();
+      });
+      setResult(result);
+    }
+
+    function convertSentenceCase() {
+      const text = getInputText().toLowerCase();
+      const result = text.replace(/(^\s*\w|[.!?]\s+\w)/g, function(char) {
+        return char.toUpperCase();
+      });
+      setResult(result);
+    }
+
+    function clearAllText() {
+      document.getElementById("inputText").value = "";
+      setResult("");
+    }
+
+    async function copyResult() {
+      const result = document.getElementById("resultBox").textContent;
+
+      if (!result || result === "轉換結果會顯示在這裡") {
+        alert("目前沒有可複製的結果");
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(result);
+        alert("已複製結果");
+      } catch (error) {
+        alert("複製失敗，請手動複製");
+      }
+    }
+  </script>
+</body>
+</html>
